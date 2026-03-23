@@ -1,0 +1,21 @@
+name: GHOSTHAND CI
+on: [push, pull_request]
+jobs:
+  test-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install Rust
+        run: rustup update stable && rustup target add wasm32-unknown-unknown
+      - name: Run Contract Tests
+        run: cargo test
+  test-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+      - name: Run SDK Tests
+        run: cd sdk/typescript && npm install && npm test
